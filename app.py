@@ -2,7 +2,6 @@ from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
-from fastapi import status
 from fastapi.responses import JSONResponse
 from datetime import datetime
 from typing import Dict
@@ -67,7 +66,6 @@ def load_data():
         with open(DATA_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
 
-            # Преобразуем строковые ключи обратно в int
             users_db = {}
             for user_id_str, user in data.get("users", {}).items():
                 user_id = int(user_id_str)
@@ -81,7 +79,6 @@ def load_data():
             next_user_id = data.get("next_user_id", 1)
             next_post_id = data.get("next_post_id", 1)
 
-            # Преобразуем строки дат обратно в datetime
             for user in users_db.values():
                 if isinstance(user.get("created_at"), str):
                     user["created_at"] = datetime.fromisoformat(user["created_at"].replace('Z', '+00:00'))
