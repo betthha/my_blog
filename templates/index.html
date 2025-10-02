@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<h2>Все посты в блоге</h2>
+
+<a href="/create-post" class="btn">+ Создать новый пост</a>
+<a href="/docs" class="btn">📚 API Документация</a>
+
+<hr>
+
+{% for post in posts %}
+<div class="post">
+    <h3>{{ post.title }}</h3>
+    <p><strong>Автор:</strong> {{ post.author_login }}</p>
+    <p><strong>Дата:</strong> {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    <p>{{ post.content[:100] }}{% if post.content|length > 100 %}...{% endif %}</p>
+    <div>
+        <a href="/posts/{{ post.id }}" class="btn">Читать</a>
+        <a href="/user/{{ post.author_id }}" class="btn">Автор</a>
+    </div>
+</div>
+{% else %}
+<div class="post">
+    <h3>Пока нет постов</h3>
+    <p>Будь первым, кто напишет пост!</p>
+    <a href="/create-post" class="btn">Написать первый пост</a>
+</div>
+{% endfor %}
+{% endblock %}

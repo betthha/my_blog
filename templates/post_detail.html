@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<a href="/" class="btn">← Назад</a>
+
+<div class="post">
+    <h2>{{ post.title }}</h2>
+    <p><strong>Автор:</strong> {{ author.login if author else 'Неизвестный' }}</p>
+    <p><strong>Создан:</strong> {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    {% if post.updated_at != post.created_at %}
+    <p><strong>Обновлен:</strong> {{ post.updated_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    {% endif %}
+
+    <hr>
+
+    <div style="white-space: pre-line; margin: 20px 0;">
+        {{ post.content }}
+    </div>
+
+    <div>
+        <a href="/edit-post/{{ post.id }}" class="btn">Редактировать</a>
+        <a href="/user/{{ post.author_id }}" class="btn">Профиль автора</a>
+    </div>
+</div>
+{% endblock %}

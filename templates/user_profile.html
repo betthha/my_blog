@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль {{ user.login }}{% endblock %}
+
+{% block content %}
+<a href="/" class="btn">← Назад</a>
+
+<h2>Профиль пользователя</h2>
+
+<div class="post">
+    <h3>{{ user.login }}</h3>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Зарегистрирован:</strong> {{ user.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+</div>
+
+<h3>Посты пользователя ({{ posts|length }})</h3>
+
+{% if posts %}
+    {% for post in posts %}
+    <div class="post">
+        <h4>{{ post.title }}</h4>
+        <p><strong>Дата:</strong> {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+        <p>{{ post.content[:100] }}{% if post.content|length > 100 %}...{% endif %}</p>
+        <a href="/posts/{{ post.id }}" class="btn">Читать</a>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="post">
+    <p>У этого пользователя пока нет постов</p>
+</div>
+{% endif %}
+{% endblock %}
